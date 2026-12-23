@@ -1,6 +1,7 @@
 /*
  * JSM Telos quick-transfer buttons for Webex Contact Center Agent Desktop
- * Version 0.2 POC (12/23/2026), Lockstep Technology Group for Jimmy Swaggart Ministries
+ * Version 1.0 (12/23/2026), Lockstep Technology Group for Jimmy Swaggart Ministries
+ * Hosted by JSM at https://jsmwxccdw.pages.dev/jsm-telos-buttons.js
  *
  * Replaces the Genesys "Family Worship v6" script buttons:
  *   Stage 1 (screener on a JSM_FFLive call): "FF Live Screened" sends the caller
@@ -17,8 +18,9 @@
   "use strict";
 
   const CONFIG = {
-    // Desktop JavaScript SDK, loaded from the npm CDN at startup.
-    sdkUrl: "https://cdn.jsdelivr.net/npm/@wxcc-desktop/sdk@3/+esm",
+    // Desktop JavaScript SDK, loaded from the npm CDN at startup. Pinned to the
+    // version tested 12/23/2026; change only after testing a newer one.
+    sdkUrl: "https://cdn.jsdelivr.net/npm/@wxcc-desktop/sdk@3.0.1/+esm",
 
     // Stage 1: first screener. Shown when the call came from queue JSM_FFLive
     // or the flow set VisibleFFLive = true (must be Agent Viewable in JSM_Main).
@@ -38,9 +40,7 @@
       buttons: [
         { label: "Telos Park",  type: "dialNumber", target: "+12257683092" },
         { label: "Telos VIP 1", type: "dialNumber", target: "+12257683093" },
-        { label: "Telos VIP 2", type: "dialNumber", target: "+12257683094" },
-        // POC only: loops back to the JSM test DID (main line IVR). Remove before production.
-        { label: "Test DID", type: "dialNumber", target: "+12252286626" }
+        { label: "Telos VIP 2", type: "dialNumber", target: "+12257683094" }
       ]
     },
 
@@ -48,7 +48,7 @@
     lockSeconds: 4,
 
     // true = write what the widget sees to the browser console (F12).
-    debug: true
+    debug: false
   };
 
   const TAG = "jsm-telos-buttons";
