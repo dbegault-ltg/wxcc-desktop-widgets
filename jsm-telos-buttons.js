@@ -1,6 +1,6 @@
 /*
  * JSM Telos quick-transfer buttons for Webex Contact Center Agent Desktop
- * Version 0.1 POC (12/23/2026), Lockstep Technology Group for Jimmy Swaggart Ministries
+ * Version 0.2 POC (12/23/2026), Lockstep Technology Group for Jimmy Swaggart Ministries
  *
  * Replaces the Genesys "Family Worship v6" script buttons:
  *   Stage 1 (screener on a JSM_FFLive call): "FF Live Screened" sends the caller
@@ -38,7 +38,9 @@
       buttons: [
         { label: "Telos Park",  type: "dialNumber", target: "+12257683092" },
         { label: "Telos VIP 1", type: "dialNumber", target: "+12257683093" },
-        { label: "Telos VIP 2", type: "dialNumber", target: "+12257683094" }
+        { label: "Telos VIP 2", type: "dialNumber", target: "+12257683094" },
+        // POC only: loops back to the JSM test DID (main line IVR). Remove before production.
+        { label: "Test DID", type: "dialNumber", target: "+12252286626" }
       ]
     },
 
